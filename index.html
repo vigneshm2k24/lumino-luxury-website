@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMINO — Luxury Artisanal Soy Candles</title>
+  <meta name="description" content="Discover Lumino: Handcrafted 70-hour burn luxury soy candles. Eco-friendly materials, organic fragrance oils, and exquisite gift-ready packaging.">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#111111',
+            ivory: '#F8F5F0',
+            gold: '#C8A97E',
+            beige: '#E8DED1',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="custom-pointer-active bg-ivory text-charcoal selection:bg-gold/30">
+
+  <!-- Custom Glow Follower -->
+  <div class="aura-glow" id="cursor-aura"></div>
+
+  <!-- Announcement Bar -->
+  <div class="bg-charcoal text-ivory text-[10px] tracking-[0.25em] py-2 text-center uppercase border-b border-white/5 relative z-50">
+    Batch No. 04. Only 128 Hand-Numbered Jars Remaining.
+  </div>
+
+  <!-- Main Header Navigation -->
+  <header class="glass sticky top-0 left-0 right-0 z-40 border-b border-beige/40">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+      
+      <!-- Hamburger Menu for Mobile -->
+      <button id="mobile-menu-btn" class="lg:hidden text-charcoal hover:text-gold transition-colors focus:outline-none" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <!-- Left nav links (Desktop) -->
+      <nav class="hidden lg:flex items-center space-x-8 text-xs uppercase tracking-[0.15em] font-medium text-charcoal/80">
+        <a href="#home" data-view="home" class="nav-link hover:text-gold transition-colors duration-300">Home</a>
+        <a href="#shop" data-view="shop" class="nav-link hover:text-gold transition-colors duration-300">Shop All</a>
+        <a href="#gift" data-view="gift" class="nav-link hover:text-gold transition-colors duration-300">Gifting</a>
+        <a href="#sustainability" data-view="sustainability" class="nav-link hover:text-gold transition-colors duration-300">Sustainability</a>
+      </nav>
+
+      <!-- Brand Logo -->
+      <a href="#home" data-view="home" class="nav-link flex flex-col items-center">
+        <span class="text-2xl md:text-3xl font-serif tracking-[0.2em] font-light">L U M I N O</span>
+        <span class="text-[8px] tracking-[0.4em] uppercase text-gold font-light mt-0.5">Atelier de Parfum</span>
+      </a>
+
+      <!-- Right nav links (Desktop) & Bag -->
+      <div class="flex items-center space-x-6 md:space-x-8">
+        <nav class="hidden lg:flex items-center space-x-8 text-xs uppercase tracking-[0.15em] font-medium text-charcoal/80">
+          <a href="#about" data-view="about" class="nav-link hover:text-gold transition-colors duration-300">Our Story</a>
+          <a href="#blog" data-view="blog" class="nav-link hover:text-gold transition-colors duration-300">Journal</a>
+          <a href="#contact" data-view="contact" class="nav-link hover:text-gold transition-colors duration-300">Contact</a>
+        </nav>
+        
+        <!-- Cart Trigger -->
+        <button id="cart-btn" class="flex items-center space-x-2 text-charcoal/80 hover:text-gold transition-colors relative" aria-label="Shopping Bag">
+          <svg class="w-5 h-5 stroke-[1.25]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+          <span class="text-xs font-semibold tracking-wider bg-gold text-charcoal w-4 h-4 rounded-full flex items-center justify-center absolute -top-2 -right-2 text-[9px]" id="cart-count">0</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 bg-charcoal/40 z-30 opacity-0 pointer-events-none transition-all duration-300 backdrop-blur-sm">
+    <div class="w-[300px] h-full bg-ivory p-8 flex flex-col justify-between shadow-2xl transition-transform duration-300 -translate-x-full" id="mobile-menu-inner">
+      <div class="space-y-6 pt-16">
+        <a href="#home" data-view="home" class="mobile-nav-link block text-2xl font-serif tracking-widest text-charcoal hover:text-gold">Home</a>
+        <a href="#shop" data-view="shop" class="mobile-nav-link block text-2xl font-serif tracking-widest text-charcoal hover:text-gold">Shop All</a>
+        <a href="#gift" data-view="gift" class="mobile-nav-link block text-2xl font-serif tracking-widest text-charcoal hover:text-gold">Gifting Atelier</a>
+        <a href="#sustainability" data-view="sustainability" class="mobile-nav-link block text-2xl font-serif tracking-widest text-charcoal hover:text-gold">Sustainability</a>
+        <a href="#about" data-view="about" class="mobile-nav-link block text-2xl font-serif tracking-widest text-charcoal hover:text-gold">Our Story</a>
+        <a href="#blog" data-view="blog" class="mobile-nav-link block text-2xl font-serif tracking-widest text-charcoal hover:text-gold">Journal</a>
+        <a href="#contact" data-view="contact" class="mobile-nav-link block text-2xl font-serif tracking-widest text-charcoal hover:text-gold">Contact</a>
+      </div>
+      <div class="border-t border-beige pt-6">
+        <p class="text-xs tracking-widest text-charcoal/50 uppercase mb-2">Concierge Desk</p>
+        <p class="text-sm font-light text-charcoal/80">concierge@luminodetails.com</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== PAGE VIEWS ==================== -->
+
+  <!-- 1. HOME VIEW -->
+  <main id="home-view" class="page-view active-view">
+    
+    <!-- Hero Section -->
+    <section class="relative h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden bg-charcoal text-ivory">
+      <!-- Glow under overlay -->
+      <div class="absolute inset-0 z-0">
+        <!-- Floating candles glow backdrop -->
+        <div class="absolute w-[400px] h-[400px] md:w-[600px] md:h-[600px] rounded-full candle-glow-effect left-1/4 top-1/4 filter blur-[60px] opacity-40"></div>
+        <div class="absolute w-[300px] h-[300px] md:w-[500px] md:h-[500px] rounded-full candle-glow-effect right-1/4 bottom-1/4 filter blur-[60px] opacity-20"></div>
+        <!-- Main Hero Image (Parallax background) -->
+        <img src="assets/hero_candle.png" alt="Lumino Candle Hero" class="w-full h-full object-cover opacity-60 transform scale-105" id="hero-bg-img">
+      </div>
+      
+      <!-- Content Overlay -->
+      <div class="relative z-10 text-center px-6 max-w-4xl mx-auto flex flex-col items-center">
+        <span class="text-gold uppercase tracking-[0.3em] text-[10px] md:text-xs font-semibold mb-4 reveal-up">The Essence of Atmosphere</span>
+        <h1 class="luxury-title-lg font-serif mb-6 reveal-up tracking-wider font-extralight text-ivory">Quiet Luxury, <br><span class="italic font-light text-gold">Slow Burning.</span></h1>
+        <p class="text-sm md:text-base font-light text-ivory/80 max-w-lg mb-10 leading-relaxed reveal-up tracking-wide">
+          Hand-poured organic soy wax candles delivering a timeless sensory glow. Certified wicks, custom glassware, 70 hours of signature scent complexity.
+        </p>
+        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 reveal-up">
+          <a href="#shop" data-view="shop" class="nav-link px-8 py-4 bg-gold text-charcoal font-sans text-xs tracking-[0.2em] uppercase font-semibold border border-gold hover:bg-transparent hover:text-ivory hover:border-ivory transition-all duration-500 ease-in-out">
+            Explore Collection
+          </a>
+          <a href="#gift" data-view="gift" class="nav-link px-8 py-4 bg-transparent text-ivory font-sans text-xs tracking-[0.2em] uppercase font-semibold border border-white/20 hover:border-gold hover:text-gold transition-all duration-500 ease-in-out">
+            Gifting Atelier
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center text-ivory/40 text-[9px] tracking-[0.3em] uppercase space-y-2 z-10">
+        <span>Scroll to feel</span>
+        <div class="w-[1px] h-12 bg-white/20 relative overflow-hidden">
+          <div class="absolute w-full h-1/2 bg-gold top-0 left-0 animate-[bounce_2s_infinite]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Story Section -->
+    <section class="py-24 md:py-32 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div class="reveal-up">
+        <span class="pill-badge mb-6 inline-block">The Story</span>
+        <h2 class="luxury-title-md font-serif mb-8 text-charcoal font-light">Crafting light with <br><span class="italic font-light text-gold">uncompromising soul</span></h2>
+        <p class="text-charcoal/80 text-sm md:text-base font-light leading-relaxed mb-6">
+          Lumino was born out of a desire to slow down modern life. We believe a scent is not merely fragrance; it is the silent curator of memory, peace, and domestic sanctuary.
+        </p>
+        <p class="text-charcoal/80 text-sm md:text-base font-light leading-relaxed mb-8">
+          Every candle is individually numbered, hand-poured in small batches, and crafted using pure eco-friendly biodegradable soy wax, lead-free wicks, and organic essential oils sourced ethically from Grasse, France.
+        </p>
+        <a href="#about" data-view="about" class="nav-link inline-flex items-center text-xs uppercase tracking-[0.2em] font-semibold text-charcoal hover:text-gold transition-colors duration-300 border-b border-gold pb-1">
+          Our Journey & Values
+          <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+        </a>
+      </div>
+      <div class="relative flex justify-center reveal-up">
+        <div class="absolute w-full h-full bg-beige/30 -top-6 -left-6 z-0 rounded-sm"></div>
+        <img src="assets/lifestyle_living_room.png" alt="Founder Story Crafting" class="relative z-10 w-full h-[400px] md:h-[500px] object-cover shadow-2xl rounded-sm">
+      </div>
+    </section>
+
+    <!-- Fragrance Collection Explorer -->
+    <section class="py-24 bg-beige/25 border-y border-beige/40 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 text-center mb-16">
+        <span class="text-gold uppercase tracking-[0.2em] text-[10px] md:text-xs font-semibold mb-3 block">Scent Explorations</span>
+        <h2 class="text-3xl md:text-5xl font-serif text-charcoal mb-8 font-light">Find your signature <span class="italic font-light text-gold">atmosphere</span></h2>
+        
+        <!-- Interactive Category Switcher -->
+        <div class="flex flex-wrap justify-center gap-6 md:gap-10 text-xs md:text-sm uppercase tracking-widest text-charcoal/50 font-medium">
+          <button class="scent-tab active" data-scent="all">All Profiles</button>
+          <button class="scent-tab" data-scent="woody">Woody & Warm</button>
+          <button class="scent-tab" data-scent="floral">Floral & Light</button>
+          <button class="scent-tab" data-scent="fresh">Fresh & Ocean</button>
+          <button class="scent-tab" data-scent="sweet">Sweet & Rich</button>
+        </div>
+      </div>
+
+      <!-- Scent Slider Cards -->
+      <div class="flex overflow-x-auto no-scrollbar gap-8 px-6 md:px-12 pb-8 scroll-smooth" id="scent-container">
+        <!-- Card 1 -->
+        <div class="min-w-[280px] md:min-w-[360px] bg-white border border-beige/40 p-8 flex flex-col justify-between group hover:shadow-xl transition-all duration-500 rounded-sm" data-scent-profile="woody">
+          <div>
+            <div class="flex justify-between items-center mb-6">
+              <span class="text-[10px] tracking-widest text-gold uppercase font-semibold">Woody • Warm</span>
+              <span class="text-xs text-charcoal/40 font-light">Batch 04</span>
+            </div>
+            <h3 class="text-2xl font-serif text-charcoal mb-3 group-hover:text-gold transition-colors duration-300">Sandalwood Noir</h3>
+            <p class="text-xs font-light text-charcoal/70 leading-relaxed mb-6">
+              Smoky cardamom, pure Australian sandalwood, and a deep base of warm amber wood. Intimate, meditative, and sophisticated.
+            </p>
+          </div>
+          <div>
+            <div class="flex space-x-2 mb-4">
+              <span class="text-[9px] px-2.5 py-1 bg-beige/40 rounded-full font-light text-charcoal/70">Top: Cardamom</span>
+              <span class="text-[9px] px-2.5 py-1 bg-beige/40 rounded-full font-light text-charcoal/70">Base: Amber</span>
+            </div>
+            <button class="shop-btn-direct w-full py-3 bg-charcoal text-ivory text-[10px] tracking-widest uppercase font-semibold hover:bg-gold hover:text-charcoal transition-colors duration-300 rounded-sm" data-id="sandalwood-noir">Explore Scent</button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="min-w-[280px] md:min-w-[360px] bg-white border border-beige/40 p-8 flex flex-col justify-between group hover:shadow-xl transition-all duration-500 rounded-sm" data-scent-profile="floral">
+          <div>
+            <div class="flex justify-between items-center mb-6">
+              <span class="text-[10px] tracking-widest text-gold uppercase font-semibold">Floral • Calming</span>
+              <span class="text-xs text-charcoal/40 font-light">Batch 02</span>
+            </div>
+            <h3 class="text-2xl font-serif text-charcoal mb-3 group-hover:text-gold transition-colors duration-300">French Lavender</h3>
+            <p class="text-xs font-light text-charcoal/70 leading-relaxed mb-6">
+              Crushed lavender blossoms, subtle notes of wild sage, and a balancing ground of white cedarwood. Calming and pristine.
+            </p>
+          </div>
+          <div>
+            <div class="flex space-x-2 mb-4">
+              <span class="text-[9px] px-2.5 py-1 bg-beige/40 rounded-full font-light text-charcoal/70">Top: Sage</span>
+              <span class="text-[9px] px-2.5 py-1 bg-beige/40 rounded-full font-light text-charcoal/70">Base: Cedar</span>
+            </div>
+            <button class="shop-btn-direct w-full py-3 bg-charcoal text-ivory text-[10px] tracking-widest uppercase font-semibold hover:bg-gold hover:text-charcoal transition-colors duration-300 rounded-sm" data-id="french-lavender">Explore Scent</button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="min-w-[280px] md:min-w-[360px] bg-white border border-beige/40 p-8 flex flex-col justify-between group hover:shadow-xl transition-all duration-500 rounded-sm" data-scent-profile="sweet">
+          <div>
+            <div class="flex justify-between items-center mb-6">
+              <span class="text-[10px] tracking-widest text-gold uppercase font-semibold">Sweet • Warm</span>
+              <span class="text-xs text-charcoal/40 font-light">Batch 04</span>
+            </div>
+            <h3 class="text-2xl font-serif text-charcoal mb-3 group-hover:text-gold transition-colors duration-300">Vanilla Orchid</h3>
+            <p class="text-xs font-light text-charcoal/70 leading-relaxed mb-6">
+              Warm Madagascar vanilla beans, crushed sweet coconut, and a high-end topping of delicate night-blooming orchid.
+            </p>
+          </div>
+          <div>
+            <div class="flex space-x-2 mb-4">
+              <span class="text-[9px] px-2.5 py-1 bg-beige/40 rounded-full font-light text-charcoal/70">Top: Orchid</span>
+              <span class="text-[9px] px-2.5 py-1 bg-beige/40 rounded-full font-light text-charcoal/70">Base: Vanilla</span>
+            </div>
+            <button class="shop-btn-direct w-full py-3 bg-charcoal text-ivory text-[10px] tracking-widest uppercase font-semibold hover:bg-gold hover:text-charcoal transition-colors duration-300 rounded-sm" data-id="vanilla-orchid">Explore Scent</button>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="min-w-[280px] md:min-w-[360px] bg-white border border-beige/40 p-8 flex flex-col justify-between group hover:shadow-xl transition-all duration-500 rounded-sm" data-scent-profile="floral">
+          <div>
+            <div class="flex justify-between items-center mb-6">
+              <span class="text-[10px] tracking-widest text-gold uppercase font-semibold">Floral • Romantic</span>
+              <span class="text-xs text-charcoal/40 font-light">Batch 01</span>
+            </div>
+            <h3 class="text-2xl font-serif text-charcoal mb-3 group-hover:text-gold transition-colors duration-300">Jasmine Velvet</h3>
+            <p class="text-xs font-light text-charcoal/70 leading-relaxed mb-6">
+              Night-blooming jasmine petals, soft fresh green tea leaves, and a anchoring note of subtle white musk. Delicate and floral.
+            </p>
+          </div>
+          <div>
+            <div class="flex space-x-2 mb-4">
+              <span class="text-[9px] px-2.5 py-1 bg-beige/40 rounded-full font-light text-charcoal/70">Top: Green Tea</span>
+              <span class="text-[9px] px-2.5 py-1 bg-beige/40 rounded-full font-light text-charcoal/70">Base: Musk</span>
+            </div>
+            <button class="shop-btn-direct w-full py-3 bg-charcoal text-ivory text-[10px] tracking-widest uppercase font-semibold hover:bg-gold hover:text-charcoal transition-colors duration-300 rounded-sm" data-id="jasmine-velvet">Explore Scent</button>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="min-w-[280px] md:min-w-[360px] bg-white border border-beige/40 p-8 flex flex-col justify-between group hover:shadow-xl transition-all duration-500 rounded-sm" data-scent-profile="fresh">
+          <div>
+            <div class="flex justify-between items-center mb-6">
+              <span class="text-[10px] tracking-widest text-gold uppercase font-semibold">Fresh • Ocean</span>
+              <span class="text-xs text-charcoal/40 font-light">Batch 03</span>
+            </div>
+            <h3 class="text-2xl font-serif text-charcoal mb-3 group-hover:text-gold transition-colors duration-300">Ocean Breeze</h3>
+            <p class="text-xs font-light text-charcoal/70 leading-relaxed mb-6">
+              Saline sea salt water, ozonic crushed eucalyptus leaves, and a cooling foundation of wet coastal driftwood. Crisp and fresh.
+            </p>
+          </div>
+          <div>
+            <div class="flex space-x-2 mb-4">
+              <span class="text-[9px] px-2.5 py-1 bg-beige/40 rounded-full font-light text-charcoal/70">Top: Eucalyptus</span>
+              <span class="text-[9px] px-2.5 py-1 bg-beige/40 rounded-full font-light text-charcoal/70">Base: Driftwood</span>
+            </div>
+            <button class="shop-btn-direct w-full py-3 bg-charcoal text-ivory text-[10px] tracking-widest uppercase font-semibold hover:bg-gold hover:text-charcoal transition-colors duration-300 rounded-sm" data-id="ocean-breeze">Explore Scent</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Seller Collection -->
+    <section class="py-24 md:py-32 px-6 md:px-12 max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 reveal-up">
+        <div>
+          <span class="text-gold uppercase tracking-[0.2em] text-[10px] md:text-xs font-semibold mb-3 block">Selected Classics</span>
+          <h2 class="text-3xl md:text-5xl font-serif text-charcoal font-light">The Best Seller <span class="italic font-light text-gold">Collection</span></h2>
+        </div>
+        <a href="#shop" data-view="shop" class="nav-link text-xs uppercase tracking-widest text-charcoal border-b border-charcoal/45 hover:text-gold hover:border-gold transition-colors duration-300 pb-1 mt-4 md:mt-0 font-medium">Shop All Masterpieces</a>
+      </div>
+
+      <!-- Grid Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Product 1 -->
+        <div class="group bg-white border border-beige/40 p-4 flex flex-col justify-between relative transition-transform duration-500 hover:-translate-y-2 reveal-up rounded-sm">
+          <div class="absolute top-6 left-6 z-10">
+            <span class="text-[8px] bg-charcoal text-ivory tracking-[0.2em] uppercase px-3 py-1 font-semibold">Best Seller</span>
+          </div>
+          <div class="h-[320px] bg-beige/10 flex items-center justify-center overflow-hidden mb-6 relative">
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/5 to-transparent z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <!-- Canvas Rendered Candle Container or Interactive SVG -->
+            <div class="w-full h-full flex items-center justify-center relative transform group-hover:scale-105 transition-transform duration-700">
+              <svg class="w-32 h-48 drop-shadow-lg" viewBox="0 0 100 150">
+                <rect x="20" y="30" width="60" height="110" rx="4" fill="#1b1b1b" stroke="#C8A97E" stroke-width="1"/>
+                <ellipse cx="50" cy="30" rx="30" ry="10" fill="#303030"/>
+                <line x1="50" y1="30" x2="50" y2="15" stroke="#999" stroke-width="2"/>
+                <rect x="25" y="65" width="50" height="40" rx="2" fill="#F8F5F0"/>
+                <text x="50" y="82" font-family="Cormorant Garamond" font-size="10" text-anchor="middle" font-weight="bold" fill="#111" letter-spacing="1">LUMINO</text>
+                <text x="50" y="93" font-family="Inter" font-size="5" text-anchor="middle" fill="#555" letter-spacing="0.5">SANDALWOOD NOIR</text>
+                <text x="50" y="100" font-family="Inter" font-size="4" text-anchor="middle" fill="#888">70 HRS • SOY WAX</text>
+              </svg>
+            </div>
+            <!-- Hover Slide-up Button -->
+            <button class="quick-add-btn absolute bottom-0 left-0 right-0 py-4 bg-charcoal/90 text-ivory text-[10px] tracking-widest uppercase font-semibold transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out backdrop-blur-sm hover:bg-gold hover:text-charcoal z-10" data-id="sandalwood-noir" data-name="Sandalwood Noir" data-price="65">Quick Add • $65</button>
+          </div>
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <h3 class="text-xl font-serif text-charcoal font-semibold">Sandalwood Noir</h3>
+              <span class="text-sm font-medium text-charcoal/80">$65</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-charcoal/50 font-light">Warm Woody Scent</span>
+              <div class="flex items-center text-gold text-[10px] space-x-1">
+                <span>★★★★★</span>
+                <span class="text-charcoal/40 font-sans text-[9px]">(98)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="group bg-white border border-beige/40 p-4 flex flex-col justify-between relative transition-transform duration-500 hover:-translate-y-2 reveal-up rounded-sm">
+          <div class="absolute top-6 left-6 z-10">
+            <span class="text-[8px] bg-charcoal text-ivory tracking-[0.2em] uppercase px-3 py-1 font-semibold">Fresh Release</span>
+          </div>
+          <div class="h-[320px] bg-beige/10 flex items-center justify-center overflow-hidden mb-6 relative">
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/5 to-transparent z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="w-full h-full flex items-center justify-center relative transform group-hover:scale-105 transition-transform duration-700">
+              <svg class="w-32 h-48 drop-shadow-lg" viewBox="0 0 100 150">
+                <rect x="20" y="30" width="60" height="110" rx="4" fill="#2c2825" stroke="#C8A97E" stroke-width="1"/>
+                <ellipse cx="50" cy="30" rx="30" ry="10" fill="#423d38"/>
+                <line x1="50" y1="30" x2="50" y2="15" stroke="#999" stroke-width="2"/>
+                <rect x="25" y="65" width="50" height="40" rx="2" fill="#F8F5F0"/>
+                <text x="50" y="82" font-family="Cormorant Garamond" font-size="10" text-anchor="middle" font-weight="bold" fill="#111" letter-spacing="1">LUMINO</text>
+                <text x="50" y="93" font-family="Inter" font-size="5" text-anchor="middle" fill="#555" letter-spacing="0.5">FRENCH LAVENDER</text>
+                <text x="50" y="100" font-family="Inter" font-size="4" text-anchor="middle" fill="#888">70 HRS • SOY WAX</text>
+              </svg>
+            </div>
+            <button class="quick-add-btn absolute bottom-0 left-0 right-0 py-4 bg-charcoal/90 text-ivory text-[10px] tracking-widest uppercase font-semibold transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out backdrop-blur-sm hover:bg-gold hover:text-charcoal z-10" data-id="french-lavender" data-name="French Lavender" data-price="65">Quick Add • $65</button>
+          </div>
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <h3 class="text-xl font-serif text-charcoal font-semibold">French Lavender</h3>
+              <span class="text-sm font-medium text-charcoal/80">$65</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-charcoal/50 font-light">Calming Herbal Scent</span>
+              <div class="flex items-center text-gold text-[10px] space-x-1">
+                <span>★★★★★</span>
+                <span class="text-charcoal/40 font-sans text-[9px]">(114)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="group bg-white border border-beige/40 p-4 flex flex-col justify-between relative transition-transform duration-500 hover:-translate-y-2 reveal-up rounded-sm">
+          <div class="absolute top-6 left-6 z-10">
+            <span class="text-[8px] bg-charcoal text-ivory tracking-[0.2em] uppercase px-3 py-1 font-semibold">Limited Stock</span>
+          </div>
+          <div class="h-[320px] bg-beige/10 flex items-center justify-center overflow-hidden mb-6 relative">
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/5 to-transparent z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="w-full h-full flex items-center justify-center relative transform group-hover:scale-105 transition-transform duration-700">
+              <svg class="w-32 h-48 drop-shadow-lg" viewBox="0 0 100 150">
+                <rect x="20" y="30" width="60" height="110" rx="4" fill="#15201c" stroke="#C8A97E" stroke-width="1"/>
+                <ellipse cx="50" cy="30" rx="30" ry="10" fill="#24332f"/>
+                <line x1="50" y1="30" x2="50" y2="15" stroke="#999" stroke-width="2"/>
+                <rect x="25" y="65" width="50" height="40" rx="2" fill="#F8F5F0"/>
+                <text x="50" y="82" font-family="Cormorant Garamond" font-size="10" text-anchor="middle" font-weight="bold" fill="#111" letter-spacing="1">LUMINO</text>
+                <text x="50" y="93" font-family="Inter" font-size="5" text-anchor="middle" fill="#555" letter-spacing="0.5">VANILLA ORCHID</text>
+                <text x="50" y="100" font-family="Inter" font-size="4" text-anchor="middle" fill="#888">70 HRS • SOY WAX</text>
+              </svg>
+            </div>
+            <button class="quick-add-btn absolute bottom-0 left-0 right-0 py-4 bg-charcoal/90 text-ivory text-[10px] tracking-widest uppercase font-semibold transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out backdrop-blur-sm hover:bg-gold hover:text-charcoal z-10" data-id="vanilla-orchid" data-name="Vanilla Orchid" data-price="65">Quick Add • $65</button>
+          </div>
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <h3 class="text-xl font-serif text-charcoal font-semibold">Vanilla Orchid</h3>
+              <span class="text-sm font-medium text-charcoal/80">$65</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-charcoal/50 font-light">Warm Sweet Floral</span>
+              <div class="flex items-center text-gold text-[10px] space-x-1">
+                <span>★★★★★</span>
+                <span class="text-charcoal/40 font-sans text-[9px]">(72)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Lumino Section -->
+    <section class="py-24 bg-charcoal text-ivory border-t border-white/5 relative overflow-hidden">
+      <div class="absolute w-[500px] h-[500px] rounded-full candle-glow-effect bottom-[-100px] right-[-100px] filter blur-[60px] opacity-15"></div>
+      
+      <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-20 reveal-up">
+          <span class="text-gold uppercase tracking-[0.2em] text-[10px] md:text-xs font-semibold mb-3 block">Pure Excellence</span>
+          <h2 class="text-3xl md:text-5xl font-serif mb-6 font-light">The Anatomy of <span class="italic font-light text-gold">Lumino</span></h2>
+          <p class="text-sm font-light text-ivory/60 leading-relaxed">
+            We source, blend, pour, and inspect every element with surgical care to deliver a timeless domestic atmosphere.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+          <!-- Col 1 -->
+          <div class="border-t border-white/10 pt-6 reveal-up">
+            <span class="text-xs text-gold font-serif mb-4 block">01 / BURN TIME</span>
+            <h3 class="text-xl font-serif mb-3 font-semibold text-white">70-Hour Glow</h3>
+            <p class="text-[11px] font-light text-ivory/60 leading-relaxed">
+              Densely woven lead-free wicks combined with clean slow-burning soy wax offer a lingering 70-hour atmosphere.
+            </p>
+          </div>
+          <!-- Col 2 -->
+          <div class="border-t border-white/10 pt-6 reveal-up">
+            <span class="text-xs text-gold font-serif mb-4 block">02 / MATERIALS</span>
+            <h3 class="text-xl font-serif mb-3 font-semibold text-white">Biodegradable Soy</h3>
+            <p class="text-[11px] font-light text-ivory/60 leading-relaxed">
+              100% natural, kosher-certified soy wax grown ethically. Clean, non-toxic burn from first light to final ember.
+            </p>
+          </div>
+          <!-- Col 3 -->
+          <div class="border-t border-white/10 pt-6 reveal-up">
+            <span class="text-xs text-gold font-serif mb-4 block">03 / FORMULA</span>
+            <h3 class="text-xl font-serif mb-3 font-semibold text-white">Premium Oils</h3>
+            <p class="text-[11px] font-light text-ivory/60 leading-relaxed">
+              Pure botanical fragrance blends curated from organic fields. Zero chemical synthetic additives.
+            </p>
+          </div>
+          <!-- Col 4 -->
+          <div class="border-t border-white/10 pt-6 reveal-up">
+            <span class="text-xs text-gold font-serif mb-4 block">04 / PACKAGING</span>
+            <h3 class="text-xl font-serif mb-3 font-semibold text-white">Gift-Ready Box</h3>
+            <p class="text-[11px] font-light text-ivory/60 leading-relaxed">
+              Supplied in custom-grained linen boxes with hand-pressed gold foil details. A gift of immediate prestige.
+            </p>
+          </div>
+          <!-- Col 5 -->
+          <div class="border-t border-white/10 pt-6 reveal-up">
+            <span class="text-xs text-gold font-serif mb-4 block">05 / INTEGRITY</span>
+            <h3 class="text-xl font-serif mb-3 font-semibold text-white">Handcrafted</h3>
+            <p class="text-[11px] font-light text-ivory/60 leading-relaxed">
+              Individually poured, hand-stirred, and hand-finished in small batches. Made with artisanal honor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 360 Viewer Section -->
+    <section class="py-24 md:py-32 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center border-b border-beige/40">
+      <div class="reveal-up">
+        <span class="pill-badge mb-6 inline-block">Interactive Experience</span>
+        <h2 class="luxury-title-md font-serif mb-8 text-charcoal font-light">Interactive <span class="italic font-light text-gold">360° Perspective</span></h2>
+        <p class="text-charcoal/80 text-sm md:text-base font-light leading-relaxed mb-6">
+          Drag left or right on the candle to inspect our hand-applied texture label, thick dark crystal glass, and custom double lead-free organic wicks.
+        </p>
+        <p class="text-charcoal/80 text-xs font-light leading-relaxed mb-8 border-l border-gold pl-4 text-charcoal/60">
+          *Every candle jar is engineered to be reused as a premium cocktail glass or makeup brush holder after burning.
+        </p>
+        <a href="#details" data-id="sandalwood-noir" class="shop-btn-direct px-8 py-4 bg-charcoal text-ivory font-sans text-xs tracking-[0.2em] uppercase font-semibold hover:bg-gold hover:text-charcoal transition-all duration-300">Explore Scent Details</a>
+      </div>
+      <div class="flex flex-col items-center justify-center bg-beige/15 py-12 px-6 border border-beige/40 relative rounded-sm reveal-up">
+        <!-- Interactive Canvas -->
+        <div class="viewer-360-container" id="container-360">
+          <canvas id="canvas-360" width="300" height="400" class="drop-shadow-2xl max-w-full"></canvas>
+        </div>
+        <div class="flex items-center space-x-2 text-charcoal/40 text-[9px] uppercase tracking-widest mt-6">
+          <svg class="w-3.5 h-3.5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
+          <span>Drag horizontally to rotate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Luxury Lifestyle Gallery -->
+    <section class="py-24 md:py-32 overflow-hidden bg-beige/10">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-end mb-16 reveal-up">
+        <div>
+          <span class="text-gold uppercase tracking-[0.2em] text-[10px] md:text-xs font-semibold mb-3 block">Domestic Curation</span>
+          <h2 class="text-3xl md:text-5xl font-serif text-charcoal font-light">Atmospheres <span class="italic font-light text-gold">by Lumino</span></h2>
+        </div>
+        <span class="text-xs font-sans text-charcoal/40 hidden md:block">Scroll Parallax Horizontal Track</span>
+      </div>
+
+      <!-- Magazine Grid (Alternating sizing) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 px-6 md:px-12 max-w-7xl mx-auto">
+        <!-- Item 1 -->
+        <div class="flex flex-col space-y-4 reveal-up">
+          <div class="h-[280px] overflow-hidden rounded-sm relative group">
+            <img src="assets/lifestyle_living_room.png" alt="Living Room Setup" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-charcoal/30 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <span class="text-xs uppercase tracking-widest text-white font-medium">Living Room Sanctuary</span>
+            </div>
+          </div>
+          <div class="border-b border-beige/40 pb-4">
+            <span class="text-xs uppercase text-gold tracking-widest font-semibold">Living Room</span>
+            <p class="text-xs font-light text-charcoal/60 mt-1">Deep notes of Sandalwood Noir complementing raw wood and marble.</p>
+          </div>
+        </div>
+        
+        <!-- Item 2 -->
+        <div class="flex flex-col space-y-4 reveal-up lg:translate-y-6">
+          <div class="h-[280px] overflow-hidden rounded-sm relative group">
+            <img src="assets/hero_candle.png" alt="Spa Atmosphere" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-charcoal/30 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <span class="text-xs uppercase tracking-widest text-white font-medium">Spa Sanctuary</span>
+            </div>
+          </div>
+          <div class="border-b border-beige/40 pb-4">
+            <span class="text-xs uppercase text-gold tracking-widest font-semibold">Spa & Bath</span>
+            <p class="text-xs font-light text-charcoal/60 mt-1">Relaxation curated with French Lavender and fresh sage.</p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="flex flex-col space-y-4 reveal-up">
+          <div class="h-[280px] overflow-hidden rounded-sm relative group">
+            <!-- Reuse generated image with zoom -->
+            <img src="assets/lifestyle_living_room.png" alt="Romantic Dinner Setting" class="w-full h-full object-cover transform scale-110 group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-charcoal/30 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <span class="text-xs uppercase tracking-widest text-white font-medium">Evening Dining</span>
+            </div>
+          </div>
+          <div class="border-b border-beige/40 pb-4">
+            <span class="text-xs uppercase text-gold tracking-widest font-semibold">Dining Ambiance</span>
+            <p class="text-xs font-light text-charcoal/60 mt-1">Vanilla Orchid aroma warming fine wines and deep dialogue.</p>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="flex flex-col space-y-4 reveal-up lg:translate-y-6">
+          <div class="h-[280px] overflow-hidden rounded-sm relative group">
+            <img src="assets/gift_box.png" alt="Gift Presentation" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-charcoal/30 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <span class="text-xs uppercase tracking-widest text-white font-medium">Gifting Ceremony</span>
+            </div>
+          </div>
+          <div class="border-b border-beige/40 pb-4">
+            <span class="text-xs uppercase text-gold tracking-widest font-semibold">Bespoke Gifting</span>
+            <p class="text-xs font-light text-charcoal/60 mt-1">A curated box wrapped in silk ribbons and linen paper.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gift Collection Section -->
+    <section class="py-24 md:py-32 px-6 md:px-12 bg-charcoal text-ivory relative border-b border-white/5">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="relative flex justify-center order-last lg:order-first reveal-up">
+          <div class="absolute w-full h-full border border-gold/20 -bottom-6 -right-6 z-0 rounded-sm"></div>
+          <img src="assets/gift_box.png" alt="Luxury Candle Gift Bundle Box" class="relative z-10 w-full h-[400px] md:h-[500px] object-cover shadow-2xl rounded-sm">
+        </div>
+        <div class="reveal-up">
+          <span class="text-gold uppercase tracking-[0.2em] text-[10px] md:text-xs font-semibold mb-3 block">The Gifting Atelier</span>
+          <h2 class="text-3xl md:text-5xl font-serif mb-8 font-light text-white">Give the gift of <span class="italic font-light text-gold">timeless sensory glow</span></h2>
+          <p class="text-ivory/80 text-sm md:text-base font-light leading-relaxed mb-6">
+            Make any milestone unforgettable. Every Lumino gift package is carefully nested in clean crinkled linen shredding, surrounded by our signature textured box, and finished with a hand-tied silk ribbon.
+          </p>
+          <p class="text-ivory/80 text-sm md:text-base font-light leading-relaxed mb-8">
+            Create a custom combination of 2 or 3 scents in our **Gifting Atelier Builder**. You can add a personalized letterpress greeting card written on museum-grade cotton cardstock.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#gift" data-view="gift" class="nav-link px-8 py-4 bg-gold text-charcoal font-sans text-xs tracking-[0.2em] uppercase font-semibold hover:bg-transparent hover:text-gold hover:border-gold border border-gold transition-all duration-300">
+              Build custom box
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sustainability Section -->
+    <section class="py-24 md:py-32 px-6 md:px-12 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-20 reveal-up">
+        <span class="pill-badge mb-6 inline-block">Eco-Conscious Luxury</span>
+        <h2 class="text-3xl md:text-5xl font-serif text-charcoal mb-6 font-light">The Sustainability <span class="italic font-light text-gold">Manifesto</span></h2>
+        <p class="text-sm font-light text-charcoal/60 leading-relaxed">
+          Premium lifestyles should respect the planet. Lumino is committed to zero carbon footprint and zero waste cycles.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <!-- Block 1 -->
+        <div class="flex flex-col items-center text-center p-8 border border-beige/40 bg-white hover:shadow-lg transition-all duration-500 rounded-sm reveal-up">
+          <div class="w-16 h-16 rounded-full bg-beige/35 flex items-center justify-center text-gold mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 5a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+          </div>
+          <h3 class="text-xl font-serif text-charcoal mb-3 font-semibold">100% Biodegradable</h3>
+          <p class="text-xs font-light text-charcoal/60 leading-relaxed">
+            Our pure soy wax degrades naturally without polluting soils. Free of toxic paraffin, benzene, and synthetic dyes.
+          </p>
+        </div>
+
+        <!-- Block 2 -->
+        <div class="flex flex-col items-center text-center p-8 border border-beige/40 bg-white hover:shadow-lg transition-all duration-500 rounded-sm reveal-up">
+          <div class="w-16 h-16 rounded-full bg-beige/35 flex items-center justify-center text-gold mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 6H16" /></svg>
+          </div>
+          <h3 class="text-xl font-serif text-charcoal mb-3 font-semibold">Upcyclable Jars</h3>
+          <p class="text-xs font-light text-charcoal/60 leading-relaxed">
+            Engineered thick crystalline glass designed to endure. Easily cleaned and repurposed into luxury accessories.
+          </p>
+        </div>
+
+        <!-- Block 3 -->
+        <div class="flex flex-col items-center text-center p-8 border border-beige/40 bg-white hover:shadow-lg transition-all duration-500 rounded-sm reveal-up">
+          <div class="w-16 h-16 rounded-full bg-beige/35 flex items-center justify-center text-gold mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+          </div>
+          <h3 class="text-xl font-serif text-charcoal mb-3 font-semibold">Ethical Sourcing</h3>
+          <p class="text-xs font-light text-charcoal/60 leading-relaxed">
+            All organic essential oils are gathered through fair-trade farms committed to crop diversity and employee equity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="py-24 bg-beige/20 border-t border-beige/40">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal-up">
+          <span class="text-gold uppercase tracking-[0.2em] text-[10px] md:text-xs font-semibold mb-3 block">Social Validation</span>
+          <h2 class="text-3xl md:text-5xl font-serif text-charcoal mb-6 font-light">Atelier Testimonials</h2>
+        </div>
+
+        <!-- Testimonial Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Review 1 -->
+          <div class="bg-white border border-beige/40 p-8 flex flex-col justify-between rounded-sm shadow-sm hover:shadow-md transition-shadow duration-300 reveal-up">
+            <div>
+              <div class="flex text-gold text-xs space-x-1 mb-4">
+                <span>★★★★★</span>
+              </div>
+              <p class="text-xs font-light italic text-charcoal/80 leading-relaxed mb-6">
+                "The burn is unbelievably clean. Sandalwood Noir has transformed my evening reading rituals. The fragrance throws cleanly across the entire room without ever feeling heavy. Pure sophistication."
+              </p>
+            </div>
+            <div class="flex items-center space-x-4">
+              <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center font-serif text-xs font-semibold text-charcoal">
+                EC
+              </div>
+              <div>
+                <h4 class="text-xs font-semibold tracking-wide text-charcoal">Eleanor C.</h4>
+                <span class="text-[9px] tracking-wider text-charcoal/45 uppercase font-medium">Verified Collector • London</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="bg-white border border-beige/40 p-8 flex flex-col justify-between rounded-sm shadow-sm hover:shadow-md transition-shadow duration-300 reveal-up">
+            <div>
+              <div class="flex text-gold text-xs space-x-1 mb-4">
+                <span>★★★★★</span>
+              </div>
+              <p class="text-xs font-light italic text-charcoal/80 leading-relaxed mb-6">
+                "I ordered the customized gift set for a friend's wedding. The box texture and the handwritten calligraphy card were so gorgeous that my friend didn't even want to open it! Instant fan."
+              </p>
+            </div>
+            <div class="flex items-center space-x-4">
+              <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center font-serif text-xs font-semibold text-charcoal">
+                MH
+              </div>
+              <div>
+                <h4 class="text-xs font-semibold tracking-wide text-charcoal">Marcus H.</h4>
+                <span class="text-[9px] tracking-wider text-charcoal/45 uppercase font-medium">Verified Gifter • Paris</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="bg-white border border-beige/40 p-8 flex flex-col justify-between rounded-sm shadow-sm hover:shadow-md transition-shadow duration-300 reveal-up">
+            <div>
+              <div class="flex text-gold text-xs space-x-1 mb-4">
+                <span>★★★★★</span>
+              </div>
+              <p class="text-xs font-light italic text-charcoal/80 leading-relaxed mb-6">
+                "Vanilla Orchid smells so authentic, not like cheap sugar vanilla candles. It has this floral, woody undertone that feels very expensive. I burn it every morning in my living studio."
+              </p>
+            </div>
+            <div class="flex items-center space-x-4">
+              <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center font-serif text-xs font-semibold text-charcoal">
+                SB
+              </div>
+              <div>
+                <h4 class="text-xs font-semibold tracking-wide text-charcoal">Sophia B.</h4>
+                <span class="text-[9px] tracking-wider text-charcoal/45 uppercase font-medium">Home Decor Blogger • NYC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Email Capture Section -->
+    <section class="py-24 bg-charcoal text-ivory text-center relative overflow-hidden border-b border-white/5">
+      <div class="absolute w-[400px] h-[400px] rounded-full candle-glow-effect left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 filter blur-[80px] opacity-15"></div>
+      
+      <div class="max-w-2xl mx-auto px-6 relative z-10 reveal-up">
+        <span class="text-gold uppercase tracking-[0.25em] text-[10px] md:text-xs font-semibold mb-4 block">Atelier Invitation</span>
+        <h2 class="text-3xl md:text-5xl font-serif text-white mb-6 font-light">Join the <span class="italic font-light text-gold">Atelier Circle</span></h2>
+        <p class="text-xs font-light text-ivory/60 leading-relaxed mb-10 max-w-md mx-auto">
+          Subscribe to receive private announcements of micro-batch perfume releases, limited holiday candle restocks, and bespoke gifting catalogs.
+        </p>
+
+        <form id="newsletter-form" class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 max-w-md mx-auto border-b border-white/20 pb-2">
+          <input type="email" placeholder="Your email address" class="bg-transparent border-none text-ivory text-xs px-4 py-3 focus:outline-none flex-grow placeholder:text-ivory/30 tracking-wider" required>
+          <button type="submit" class="bg-transparent text-gold hover:text-white text-[10px] tracking-widest uppercase font-semibold px-6 py-3 transition-colors duration-300">Request Entry</button>
+        </form>
+        <p id="newsletter-success" class="text-[10px] tracking-widest text-gold uppercase mt-4 hidden">Your request has been received. Welcome.</p>
+      </div>
+    </section>
+
+    <!-- Instagram Showcase -->
+    <section class="py-16 bg-ivory">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center mb-8 reveal-up">
+        <span class="text-xs uppercase tracking-widest text-charcoal/80 font-medium">Digital Atelier Showcase</span>
+        <a href="https://instagram.com" target="_blank" class="text-[10px] uppercase tracking-widest text-gold hover:text-charcoal transition-colors duration-300 font-semibold border-b border-gold pb-0.5">@LuminoAtelier</a>
+      </div>
+      <!-- 5 Column Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="h-48 bg-beige/20 overflow-hidden relative group rounded-sm reveal-up">
+          <img src="assets/hero_candle.png" alt="Insta 1" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="h-48 bg-beige/20 overflow-hidden relative group rounded-sm reveal-up">
+          <img src="assets/lifestyle_living_room.png" alt="Insta 2" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="h-48 bg-beige/20 overflow-hidden relative group rounded-sm reveal-up">
+          <img src="assets/gift_box.png" alt="Insta 3" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="h-48 bg-beige/20 overflow-hidden relative group rounded-sm reveal-up">
+          <!-- Zoom in layout 1 -->
+          <img src="assets/lifestyle_living_room.png" alt="Insta 4" class="w-full h-full object-cover scale-110 transform group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="h-48 bg-beige/20 overflow-hidden relative group rounded-sm reveal-up">
+          <img src="assets/hero_candle.png" alt="Insta 5" class="w-full h-full object-cover scale-125 transform group-hover:scale-105 transition-transform duration-500">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- 2. SHOP VIEW -->
+  <main id="shop-view" class="page-view max-w-7xl mx-auto px-6 md:px-12 py-16">
+    <div class="text-center mb-16">
+      <span class="text-gold uppercase tracking-[0.25em] text-xs font-semibold mb-3 block">The Complete Atelier Catalog</span>
+      <h1 class="text-4xl md:text-6xl font-serif text-charcoal font-light">All Hand-Poured Masterpieces</h1>
+      <p class="text-xs text-charcoal/40 font-light mt-4">Showing all 6 unique luxury scent configurations.</p>
+    </div>
+
+    <!-- Filter and Sort Bar -->
+    <div class="flex flex-col md:flex-row justify-between items-center border-y border-beige/60 py-4 mb-12 space-y-4 md:space-y-0 text-xs">
+      <div class="flex flex-wrap items-center gap-6 text-charcoal/70 uppercase tracking-wider">
+        <span class="font-semibold text-charcoal">Filter Scent:</span>
+        <button class="shop-filter-btn text-gold font-semibold" data-filter="all">All</button>
+        <button class="shop-filter-btn" data-filter="woody">Woody</button>
+        <button class="shop-filter-btn" data-filter="floral">Floral</button>
+        <button class="shop-filter-btn" data-filter="fresh">Fresh</button>
+        <button class="shop-filter-btn" data-filter="sweet">Sweet</button>
+      </div>
+      <div class="flex items-center space-x-4 text-charcoal/70 uppercase tracking-wider">
+        <span>Sort By:</span>
+        <select id="sort-select" class="bg-transparent border-none focus:outline-none uppercase font-semibold text-charcoal/80 text-xs tracking-wider cursor-pointer">
+          <option value="featured">Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Shop Product Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="shop-grid">
+      <!-- Sandalwood Noir -->
+      <div class="group bg-white border border-beige/40 p-4 flex flex-col justify-between relative transition-all duration-500 rounded-sm" data-scent="woody" data-price="65">
+        <div class="h-[300px] bg-beige/10 flex items-center justify-center overflow-hidden mb-6 relative">
+          <div class="w-full h-full flex items-center justify-center relative transform group-hover:scale-105 transition-transform duration-700">
+            <svg class="w-28 h-40 drop-shadow-md" viewBox="0 0 100 150">
+              <rect x="20" y="30" width="60" height="110" rx="4" fill="#1b1b1b" stroke="#C8A97E" stroke-width="1"/>
+              <ellipse cx="50" cy="30" rx="30" ry="10" fill="#303030"/>
+              <line x1="50" y1="30" x2="50" y2="15" stroke="#999" stroke-width="2"/>
+              <rect x="25" y="65" width="50" height="40" rx="2" fill="#F8F5F0"/>
+              <text x="50" y="82" font-family="Cormorant Garamond" font-size="10" text-anchor="middle" font-weight="bold" fill="#111" letter-spacing="1">LUMINO</text>
+              <text x="50" y="93" font-family="Inter" font-size="5" text-anchor="middle" fill="#555" letter-spacing="0.5">SANDALWOOD NOIR</text>
+            </svg>
+          </div>
+          <button class="quick-add-btn absolute bottom-0 left-0 right-0 py-4 bg-charcoal/90 text-ivory text-[10px] tracking-widest uppercase font-semibold transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out backdrop-blur-sm hover:bg-gold hover:text-charcoal z-10" data-id="sandalwood-noir" data-name="Sandalwood Noir" data-price="65">Quick Add • $65</button>
+        </div>
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <a href="#details" data-id="sandalwood-noir" class="shop-btn-direct text-xl font-serif text-charcoal hover:text-gold transition-colors duration-300 font-semibold">Sandalwood Noir</a>
+            <span class="text-sm font-medium text-charcoal/80">$65</span>
+          </div>
+          <p class="text-xs text-charcoal/50 font-light mb-4">Smoky cardamom, pure Australian sandalwood, and a deep base of warm amber wood.</p>
+          <div class="flex justify-between items-center text-[10px] tracking-wider uppercase font-semibold">
+            <span class="text-gold">Woody • 70 Hrs</span>
+            <span>★★★★★ (98)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- French Lavender -->
+      <div class="group bg-white border border-beige/40 p-4 flex flex-col justify-between relative transition-all duration-500 rounded-sm" data-scent="floral" data-price="65">
+        <div class="h-[300px] bg-beige/10 flex items-center justify-center overflow-hidden mb-6 relative">
+          <div class="w-full h-full flex items-center justify-center relative transform group-hover:scale-105 transition-transform duration-700">
+            <svg class="w-28 h-40 drop-shadow-md" viewBox="0 0 100 150">
+              <rect x="20" y="30" width="60" height="110" rx="4" fill="#2c2825" stroke="#C8A97E" stroke-width="1"/>
+              <ellipse cx="50" cy="30" rx="30" ry="10" fill="#423d38"/>
+              <line x1="50" y1="30" x2="50" y2="15" stroke="#999" stroke-width="2"/>
+              <rect x="25" y="65" width="50" height="40" rx="2" fill="#F8F5F0"/>
+              <text x="50" y="82" font-family="Cormorant Garamond" font-size="10" text-anchor="middle" font-weight="bold" fill="#111" letter-spacing="1">LUMINO</text>
+              <text x="50" y="93" font-family="Inter" font-size="5" text-anchor="middle" fill="#555" letter-spacing="0.5">FRENCH LAVENDER</text>
+            </svg>
+          </div>
+          <button class="quick-add-btn absolute bottom-0 left-0 right-0 py-4 bg-charcoal/90 text-ivory text-[10px] tracking-widest uppercase font-semibold transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out backdrop-blur-sm hover:bg-gold hover:text-charcoal z-10" data-id="french-lavender" data-name="French Lavender" data-price="65">Quick Add • $65</button>
+        </div>
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <a href="#details" data-id="french-lavender" class="shop-btn-direct text-xl font-serif text-charcoal hover:text-gold transition-colors duration-300 font-semibold">French Lavender</a>
+            <span class="text-sm font-medium text-charcoal/80">$65</span>
+          </div>
+          <p class="text-xs text-charcoal/50 font-light mb-4">Crushed lavender blossoms, subtle notes of wild sage, and a balancing ground of white cedarwood.</p>
+          <div class="flex justify-between items-center text-[10px] tracking-wider uppercase font-semibold">
+            <span class="text-gold">Floral • 70 Hrs</span>
+            <span>★★★★★ (114)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vanilla Orchid -->
+      <div class="group bg-white border border-beige/40 p-4 flex flex-col justify-between relative transition-all duration-500 rounded-sm" data-scent="sweet" data-price="65">
+        <div class="h-[300px] bg-beige/10 flex items-center justify-center overflow-hidden mb-6 relative">
+          <div class="w-full h-full flex items-center justify-center relative transform group-hover:scale-105 transition-transform duration-700">
+            <svg class="w-28 h-40 drop-shadow-md" viewBox="0 0 100 150">
+              <rect x="20" y="30" width="60" height="110" rx="4" fill="#15201c" stroke="#C8A97E" stroke-width="1"/>
+              <ellipse cx="50" cy="30" rx="30" ry="10" fill="#24332f"/>
+              <line x1="50" y1="30" x2="50" y2="15" stroke="#999" stroke-width="2"/>
+              <rect x="25" y="65" width="50" height="40" rx="2" fill="#F8F5F0"/>
+              <text x="50" y="82" font-family="Cormorant Garamond" font-size="10" text-anchor="middle" font-weight="bold" fill="#111" letter-spacing="1">LUMINO</text>
+              <text x="50" y="93" font-family="Inter" font-size="5" text-anchor="middle" fill="#555" letter-spacing="0.5">VANILLA ORCHID</text>
+            </svg>
+          </div>
+          <button class="quick-add-btn absolute bottom-0 left-0 right-0 py-4 bg-charcoal/90 text-ivory text-[10px] tracking-widest uppercase font-semibold transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out backdrop-blur-sm hover:bg-gold hover:text-charcoal z-10" data-id="vanilla-orchid" data-name="Vanilla Orchid" data-price="65">Quick Add • $65</button>
+        </div>
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <a href="#details" data-id="vanilla-orchid" class="shop-btn-direct text-xl font-serif text-charcoal hover:text-gold transition-colors duration-300 font-semibold">Vanilla Orchid</a>
+            <span class="text-sm font-medium text-charcoal/80">$65</span>
+          </div>
+          <p class="text-xs text-charcoal/50 font-light mb-4">Warm Madagascar vanilla beans, crushed sweet coconut, and a high-end topping of delicate night-blooming orchid.</p>
+          <div class="flex justify-between items-center text-[10px] tracking-wider uppercase font-semibold">
+            <span class="text-gold">Sweet • 70 Hrs</span>
+            <span>★★★★★ (72)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jasmine Velvet -->
+      <div class="group bg-white border border-beige/40 p-4 flex flex-col justify-between relative transition-all duration-500 rounded-sm" data-scent="floral" data-price="70">
+        <div class="h-[300px] bg-beige/10 flex items-center justify-center overflow-hidden mb-6 relative">
+          <div class="w-full h-full flex items-center justify-center relative transform group-hover:scale-105 transition-transform duration-700">
+            <svg class="w-28 h-40 drop-shadow-md" viewBox="0 0 100 150">
+              <rect x="20" y="30" width="60" height="110" rx="4" fill="#33242e" stroke="#C8A97E" stroke-width="1"/>
+              <ellipse cx="50" cy="30" rx="30" ry="10" fill="#4d3245"/>
+              <line x1="50" y1="30" x2="50" y2="15" stroke="#999" stroke-width="2"/>
+              <rect x="25" y="65" width="50" height="40" rx="2" fill="#F8F5F0"/>
+              <text x="50" y="82" font-family="Cormorant Garamond" font-size="10" text-anchor="middle" font-weight="bold" fill="#111" letter-spacing="1">LUMINO</text>
+              <text x="50" y="93" font-family="Inter" font-size="5" text-anchor="middle" fill="#555" letter-spacing="0.5">JASMINE VELVET</text>
+            </svg>
+          </div>
+          <button class="quick-add-btn absolute bottom-0 left-0 right-0 py-4 bg-charcoal/90 text-ivory text-[10px] tracking-widest uppercase font-semibold transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out backdrop-blur-sm hover:bg-gold hover:text-charcoal z-10" data-id="jasmine-velvet" data-name="Jasmine Velvet" data-price="70">Quick Add • $70</button>
+        </div>
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <a href="#details" data-id="jasmine-velvet" class="shop-btn-direct text-xl font-serif text-charcoal hover:text-gold transition-colors duration-300 font-semibold">Jasmine Velvet</a>
+            <span class="text-sm font-medium text-charcoal/80">$70</span>
+          </div>
+          <p class="text-xs text-charcoal/50 font-light mb-4">Night-blooming jasmine petals, soft fresh green tea leaves, and an anchoring note of subtle white musk.</p>
+          <div class="flex justify-between items-center text-[10px] tracking-wider uppercase font-semibold">
+            <span class="text-gold">Floral • 70 Hrs</span>
+            <span>★★★★★ (84)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ocean Breeze -->
+      <div class="group bg-white border border-beige/40 p-4 flex flex-col justify-between relative transition-all duration-500 rounded-sm" data-scent="fresh" data-price="60">
+        <div class="h-[300px] bg-beige/10 flex items-center justify-center overflow-hidden mb-6 relative">
+          <div class="w-full h-full flex items-center justify-center relative transform group-hover:scale-105 transition-transform duration-700">
+            <svg class="w-28 h-40 drop-shadow-md" viewBox="0 0 100 150">
+              <rect x="20" y="30" width="60" height="110" rx="4" fill="#202c33" stroke="#C8A97E" stroke-width="1"/>
+              <ellipse cx="50" cy="30" rx="30" ry="10" fill="#32454f"/>
+              <line x1="50" y1="30" x2="50" y2="15" stroke="#999" stroke-width="2"/>
+              <rect x="25" y="65" width="50" height="40" rx="2" fill="#F8F5F0"/>
+              <text x="50" y="82" font-family="Cormorant Garamond" font-size="10" text-anchor="middle" font-weight="bold" fill="#111" letter-spacing="1">LUMINO</text>
+              <text x="50" y="93" font-family="Inter" font-size="5" text-anchor="middle" fill="#555" letter-spacing="0.5">OCEAN BREEZE</text>
+            </svg>
+          </div>
+          <button class="quick-add-btn absolute bottom-0 left-0 right-0 py-4 bg-charcoal/90 text-ivory text-[10px] tracking-widest uppercase font-semibold transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out backdrop-blur-sm hover:bg-gold hover:text-charcoal z-10" data-id="ocean-breeze" data-name="Ocean Breeze" data-price="60">Quick Add • $60</button>
+        </div>
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <a href="#details" data-id="ocean-breeze" class="shop-btn-direct text-xl font-serif text-charcoal hover:text-gold transition-colors duration-300 font-semibold">Ocean Breeze</a>
+            <span class="text-sm font-medium text-charcoal/80">$60</span>
+          </div>
+          <p class="text-xs text-charcoal/50 font-light mb-4">Saline sea salt water, ozonic crushed eucalyptus leaves, and a cooling foundation of wet coastal driftwood.</p>
+          <div class="flex justify-between items-center text-[10px] tracking-wider uppercase font-semibold">
+            <span class="text-gold">Fresh • 70 Hrs</span>
+            <span>★★★★★ (46)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cedarwood Santal -->
+      <div class="group bg-white border border-beige/40 p-4 flex flex-col justify-between relative transition-all duration-500 rounded-sm" data-scent="woody" data-price="75">
+        <div class="h-[300px] bg-beige/10 flex items-center justify-center overflow-hidden mb-6 relative">
+          <div class="w-full h-full flex items-center justify-center relative transform group-hover:scale-105 transition-transform duration-700">
+            <svg class="w-28 h-40 drop-shadow-md" viewBox="0 0 100 150">
+              <rect x="20" y="30" width="60" height="110" rx="4" fill="#2c2415" stroke="#C8A97E" stroke-width="1"/>
+              <ellipse cx="50" cy="30" rx="30" ry="10" fill="#3f331f"/>
+              <line x1="50" y1="30" x2="50" y2="15" stroke="#999" stroke-width="2"/>
+              <rect x="25" y="65" width="50" height="40" rx="2" fill="#F8F5F0"/>
+              <text x="50" y="82" font-family="Cormorant Garamond" font-size="10" text-anchor="middle" font-weight="bold" fill="#111" letter-spacing="1">LUMINO</text>
+              <text x="50" y="93" font-family="Inter" font-size="5" text-anchor="middle" fill="#555" letter-spacing="0.5">CEDARWOOD SANTAL</text>
+            </svg>
+          </div>
+          <button class="quick-add-btn absolute bottom-0 left-0 right-0 py-4 bg-charcoal/90 text-ivory text-[10px] tracking-widest uppercase font-semibold transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out backdrop-blur-sm hover:bg-gold hover:text-charcoal z-10" data-id="cedarwood-santal" data-name="Cedarwood Santal" data-price="75">Quick Add • $75</button>
+        </div>
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <a href="#details" data-id="cedarwood-santal" class="shop-btn-direct text-xl font-serif text-charcoal hover:text-gold transition-colors duration-300 font-semibold">Cedarwood Santal</a>
+            <span class="text-sm font-medium text-charcoal/80">$75</span>
+          </div>
+          <p class="text-xs text-charcoal/50 font-light mb-4">Deep aromatic red cedar needles, dried warm sandalwood barks, and an infusion of spicy dark clove bud.</p>
+          <div class="flex justify-between items-center text-[10px] tracking-wider uppercase font-semibold">
+            <span class="text-gold">Woody • 70 Hrs</span>
+            <span>★★★★★ (61)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- 3. PRODUCT DETAILS VIEW -->
+  <main id="details-view" class="page-view max-w-7xl mx-auto px-6 md:px-12 py-16">
+    <!-- Breadcrumb -->
+    <div class="text-xs uppercase tracking-widest text-charcoal/45 mb-10">
+      <a href="#home" data-view="home" class="hover:text-charcoal transition-colors">Home</a> / 
+      <a href="#shop" data-view="shop" class="hover:text-charcoal transition-colors">Shop</a> / 
+      <span class="text-charcoal font-semibold" id="detail-breadcrumb-name">Sandalwood Noir</span>
+    </div>
+
+    <!-- Product Intro Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24 items-start">
+      <!-- Media Gallery Column -->
+      <div class="lg:col-span-7 flex flex-col space-y-6">
+        <div class="bg-beige/10 border border-beige/40 p-8 flex items-center justify-center overflow-hidden relative rounded-sm h-[400px] md:h-[550px]">
+          <!-- Floating Aura behind SVG product gallery -->
+          <div class="absolute w-[250px] h-[250px] rounded-full candle-glow-effect filter blur-[50px] opacity-25"></div>
+          <!-- Detailed SVG Candle details illustration -->
+          <div class="w-full h-full flex items-center justify-center transform scale-125">
+            <svg id="detail-candle-svg" class="w-36 h-56 drop-shadow-2xl" viewBox="0 0 100 150">
+              <rect x="20" y="30" width="60" height="110" rx="4" fill="#1b1b1b" stroke="#C8A97E" stroke-width="1.25"/>
+              <ellipse cx="50" cy="30" rx="30" ry="10" fill="#303030"/>
+              <!-- Dancing Flame SVG dynamic -->
+              <path d="M50 30 C 45 25, 45 10, 50 2 C 55 10, 55 25, 50 30 Z" fill="#C8A97E" opacity="0.9" class="animate-pulse origin-bottom transform scale-75 translate-x-12 translate-y-3">
+                <animate attributeName="d" 
+                         values="M50 30 C 45 25, 45 10, 50 2 C 55 10, 55 25, 50 30 Z;
+                                 M50 30 C 42 24, 48 8, 50 2 C 52 8, 58 24, 50 30 Z;
+                                 M50 30 C 48 24, 42 8, 50 2 C 58 8, 52 24, 50 30 Z;
+                                 M50 30 C 45 25, 45 10, 50 2 C 55 10, 55 25, 50 30 Z" 
+                         dur="1.5s" repeatCount="indefinite" />
+              </path>
+              <line x1="50" y1="30" x2="50" y2="25" stroke="#222" stroke-width="2"/>
+              <rect x="25" y="65" width="50" height="40" rx="2" fill="#F8F5F0"/>
+              <text x="50" y="82" font-family="Cormorant Garamond" font-size="10" text-anchor="middle" font-weight="bold" fill="#111" letter-spacing="1">LUMINO</text>
+              <text id="detail-candle-svg-label" x="50" y="93" font-family="Inter" font-size="4.5" text-anchor="middle" fill="#555" letter-spacing="0.25">SANDALWOOD NOIR</text>
+              <text x="50" y="101" font-family="Inter" font-size="3.5" text-anchor="middle" fill="#888" letter-spacing="0.2">70 HRS • ORGANIC SOY</text>
+            </svg>
+          </div>
+        </div>
+        <!-- Thumbnails (Simulating cinematic angles) -->
+        <div class="grid grid-cols-3 gap-4">
+          <div class="border border-gold p-2 bg-white flex items-center justify-center h-24 cursor-pointer rounded-sm">
+            <span class="text-[10px] uppercase tracking-wider text-gold font-semibold">Front View</span>
+          </div>
+          <div class="border border-beige hover:border-gold p-2 bg-white flex items-center justify-center h-24 cursor-pointer rounded-sm" id="detail-360-thumb">
+            <span class="text-[10px] uppercase tracking-wider text-charcoal/65 font-semibold">Interactive 360°</span>
+          </div>
+          <div class="border border-beige hover:border-gold p-2 bg-white flex items-center justify-center h-24 cursor-pointer rounded-sm">
+            <span class="text-[10px] uppercase tracking-wider text-charcoal/65 font-semibold">Lifestyle view</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Purchase Panel Column -->
+      <div class="lg:col-span-5 flex flex-col space-y-8">
+        <div>
+          <span class="text-gold uppercase tracking-[0.25em] text-xs font-semibold mb-2 block" id="detail-subtitle">Woody & Intense</span>
+          <h1 class="text-3xl md:text-5xl font-serif text-charcoal mb-4 font-light" id="detail-name">Sandalwood Noir</h1>
+          
+          <div class="flex items-center space-x-4">
+            <span class="text-2xl font-light text-charcoal" id="detail-price">$65</span>
+            <div class="w-[1px] h-4 bg-beige/60"></div>
+            <div class="flex items-center text-gold text-xs space-x-1">
+              <span>★★★★★</span>
+              <span class="text-charcoal/40 font-sans text-xs">(98 verified review)</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-xs md:text-sm font-light text-charcoal/70 leading-relaxed" id="detail-desc">
+          Smoky cardamom, pure Australian sandalwood, and a deep base of warm amber wood. Intimate, meditative, and sophisticated. Hand-poured in a dark crystal-glass jar, individual numbered sticker.
+        </p>
+
+        <!-- Scent notes visual block -->
+        <div class="border-y border-beige/50 py-6">
+          <h3 class="text-xs uppercase tracking-[0.15em] font-semibold text-charcoal/80 mb-4">Olfactory Note Pyramid</h3>
+          <div class="space-y-3">
+            <div class="flex items-center text-xs">
+              <span class="w-20 font-semibold text-gold uppercase tracking-wider text-[10px]">Top notes:</span>
+              <span class="text-charcoal/80" id="detail-note-top">Smoky Cardamom, Wild Sage</span>
+            </div>
+            <div class="flex items-center text-xs">
+              <span class="w-20 font-semibold text-gold uppercase tracking-wider text-[10px]">Heart notes:</span>
+              <span class="text-charcoal/80" id="detail-note-heart">Australian Sandalwood, Orris Root</span>
+            </div>
+            <div class="flex items-center text-xs">
+              <span class="w-20 font-semibold text-gold uppercase tracking-wider text-[10px]">Base notes:</span>
+              <span class="text-charcoal/80" id="detail-note-base">Warm Amber, White Cedarwood</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Size Selector -->
+        <div>
+          <label class="text-xs uppercase tracking-widest text-charcoal/70 font-semibold mb-3 block">Container Volume</label>
+          <div class="flex gap-4">
+            <button class="flex-1 py-3 px-4 border border-charcoal text-xs font-semibold tracking-widest uppercase rounded-sm bg-charcoal text-ivory">
+              16 oz / 70 Hours ($65)
+            </button>
+            <button class="flex-1 py-3 px-4 border border-beige hover:border-gold text-xs font-medium tracking-widest uppercase text-charcoal/60 rounded-sm">
+              8 oz / 40 Hours ($45)
+            </button>
+          </div>
+        </div>
+
+        <!-- Frequency option -->
+        <div class="bg-beige/10 border border-beige/40 p-5 rounded-sm">
+          <div class="flex items-start space-x-3 mb-3">
+            <input type="radio" id="purchase-one" name="purchase-type" checked class="mt-1 accent-gold">
+            <label for="purchase-one" class="text-xs font-semibold text-charcoal tracking-wide cursor-pointer">
+              One-Time Signature Acquisition <span class="text-charcoal/50 font-normal">($65)</span>
+            </label>
+          </div>
+          <div class="flex items-start space-x-3">
+            <input type="radio" id="purchase-sub" name="purchase-type" class="mt-1 accent-gold">
+            <label for="purchase-sub" class="text-xs font-semibold text-charcoal tracking-wide cursor-pointer">
+              Atelier Subscription (Replenished every 2 months) <span class="text-gold font-bold">Save 15% ($55.25)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Buy actions -->
+        <div class="flex flex-col space-y-4">
+          <button id="add-to-bag-direct" class="w-full py-4 bg-gold text-charcoal text-xs tracking-[0.2em] uppercase font-semibold hover:bg-charcoal hover:text-ivory border border-gold hover:border-charcoal transition-all duration-300 rounded-sm">Add to Atelier Bag</button>
+          <div class="flex items-center justify-center space-x-2 text-[10px] text-charcoal/45 uppercase tracking-widest">
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+            <span>Complimentary signature gift-wrap included</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Specifications Accordion -->
+    <div class="max-w-4xl mx-auto border-t border-beige/50 pt-16">
+      <h2 class="text-2xl md:text-3xl font-serif mb-8 text-charcoal font-light text-center">Atelier Craft Specifications</h2>
+      <div class="space-y-4">
+        <div class="border-b border-beige/40 pb-4">
+          <h3 class="text-xs uppercase tracking-widest font-semibold text-charcoal/80 mb-2 cursor-pointer flex justify-between items-center" onclick="this.nextElementSibling.classList.toggle('hidden')">
+            <span>Ingredients & Health Integrity</span>
+            <span>+</span>
+          </h3>
+          <p class="text-xs font-light text-charcoal/65 leading-relaxed hidden">
+            100% soy wax harvested from sustainable American farms. Soy wax is water-soluble, biodegradable, and clean-burning. Wicks are crafted from pure woven organic cotton fibers reinforced with a paper core to ensure stability. No parabens, no phthalates, cruelty-free, and vegan.
+          </p>
+        </div>
+        <div class="border-b border-beige/40 pb-4">
+          <h3 class="text-xs uppercase tracking-widest font-semibold text-charcoal/80 mb-2 cursor-pointer flex justify-between items-center" onclick="this.nextElementSibling.classList.toggle('hidden')">
+            <span>The Slow Burning Guide</span>
+            <span>+</span>
+          </h3>
+          <p class="text-xs font-light text-charcoal/65 leading-relaxed hidden">
+            During the first burn, allow the liquid wax pool to reach the edge of the glass container (approx. 3-4 hours) to prevent tunneling. Always trim the wicks to exactly 1/4 inch before lighting to maintain a low, clean flame. Keep candles away from open draft channels.
+          </p>
+        </div>
+        <div class="border-b border-beige/40 pb-4">
+          <h3 class="text-xs uppercase tracking-widest font-semibold text-charcoal/80 mb-2 cursor-pointer flex justify-between items-center" onclick="this.nextElementSibling.classList.toggle('hidden')">
+            <span>Shipping & Luxury Returns</span>
+            <span>+</span>
+          </h3>
+          <p class="text-xs font-light text-charcoal/65 leading-relaxed hidden">
+            All domestic purchases ship free via climate-neutral courier. Safely packaged in heavy insulated boxes to prevent melting during warm seasons. Returns of unburned, unused candles are fully honored within 30 days of receipt.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- 4. ABOUT US VIEW -->
+  <main id="about-view" class="page-view max-w-7xl mx-auto px-6 md:px-12 py-16">
+    <div class="text-center mb-16">
+      <span class="text-gold uppercase tracking-[0.25em] text-xs font-semibold mb-3 block">Our Heritage</span>
+      <h1 class="text-4xl md:text-6xl font-serif text-charcoal font-light">The Atelier Story</h1>
+      <p class="text-xs text-charcoal/40 font-light mt-4">Purity, patience, and the poetry of slow burning.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
+      <div class="space-y-6">
+        <h2 class="text-3xl font-serif text-gold font-light">A Philosophy of Sanctuary</h2>
+        <p class="text-sm font-light text-charcoal/80 leading-relaxed">
+          Lumino was established in 2024 with a clear mandate: to create domestic sensory sanctuaries. In an era dominated by hyper-connectivity and immediate demands, we sought to build an anchor—a slow, physical glow that requests your quiet attention.
+        </p>
+        <p class="text-sm font-light text-charcoal/80 leading-relaxed">
+          Inspired by traditional European perfumery houses and modern minimalist architecture, we spent two years experimenting with soy formulas, oil ratios, and cotton weaving densities before pouring our first commercial batch.
+        </p>
+      </div>
+      <div>
+        <img src="assets/lifestyle_living_room.png" alt="Candle making details" class="w-full h-[350px] object-cover rounded-sm shadow-lg">
+      </div>
+    </div>
+
+    <!-- Interactive Values block -->
+    <div class="bg-beige/15 border border-beige/40 p-12 text-center rounded-sm max-w-4xl mx-auto">
+      <h2 class="text-2xl font-serif text-charcoal mb-4 font-semibold">Our Three Commitments</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-gold font-bold mb-2 block">100% Organic Soy</span>
+          <p class="text-[11px] font-light text-charcoal/60 leading-relaxed">Never diluted with petroleum paraffins or cheap hydrogenated fillers.</p>
+        </div>
+        <div>
+          <span class="text-xs uppercase tracking-widest text-gold font-bold mb-2 block">Grasse Fragrance Blend</span>
+          <p class="text-[11px] font-light text-charcoal/60 leading-relaxed">Our premium fragrance wands are formulated in Grasse with local master perfumers.</p>
+        </div>
+        <div>
+          <span class="text-xs uppercase tracking-widest text-gold font-bold mb-2 block">Circular Jars</span>
+          <p class="text-[11px] font-light text-charcoal/60 leading-relaxed">Thick, custom glassware designed to endure and be re-loved indefinitely.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- 5. GIFT COLLECTION VIEW -->
+  <main id="gift-view" class="page-view max-w-7xl mx-auto px-6 md:px-12 py-16">
+    <div class="text-center mb-16">
+      <span class="text-gold uppercase tracking-[0.25em] text-xs font-semibold mb-3 block font-sans">The Bespoke Ceremony</span>
+      <h1 class="text-4xl md:text-6xl font-serif text-charcoal font-light">Atelier Gift Builder</h1>
+      <p class="text-xs text-charcoal/40 font-light mt-4">Curate custom bundles, select letterpress boxes, write personal words.</p>
+    </div>
+
+    <!-- Gift box builder step system -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+      <!-- Steps column -->
+      <div class="lg:col-span-7 space-y-12">
+        <!-- Step 1: Select Box Size -->
+        <div class="border-b border-beige/50 pb-8">
+          <span class="text-[10px] bg-charcoal text-ivory tracking-[0.2em] uppercase px-3 py-1 font-semibold inline-block mb-4">Step 1</span>
+          <h2 class="text-2xl font-serif text-charcoal mb-4">Select Gift Box Format</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <button class="gift-box-btn flex flex-col justify-between p-6 border-2 border-charcoal bg-white text-left rounded-sm gift-item-selected" data-size="duo" data-price="130">
+              <div>
+                <span class="text-xs font-bold text-gold uppercase tracking-wider">The Duo Chest</span>
+                <p class="text-xs font-light text-charcoal/70 mt-2">Holds 2 signature candles of your choice. Heavy ivory linen paper box.</p>
+              </div>
+              <span class="text-sm font-semibold mt-4 block">$130</span>
+            </button>
+            <button class="gift-box-btn flex flex-col justify-between p-6 border border-beige hover:border-gold bg-white text-left rounded-sm transition-all" data-size="trio" data-price="180">
+              <div>
+                <span class="text-xs font-bold text-gold uppercase tracking-wider">The Trio Chest</span>
+                <p class="text-xs font-light text-charcoal/70 mt-2">Holds 3 signature candles. Finished with charcoal silk tie wrap ribbon.</p>
+              </div>
+              <span class="text-sm font-semibold mt-4 block">$180</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Choose Scents -->
+        <div class="border-b border-beige/50 pb-8">
+          <span class="text-[10px] bg-charcoal text-ivory tracking-[0.2em] uppercase px-3 py-1 font-semibold inline-block mb-4">Step 2</span>
+          <h2 class="text-2xl font-serif text-charcoal mb-2" id="step-2-title">Select 2 Scent Signatures</h2>
+          <p class="text-xs text-charcoal/45 mb-4">Choose from our current hand-poured batch releases:</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="gift-scents-grid">
+            <button class="gift-scent-btn p-4 border border-beige hover:border-gold bg-white text-center rounded-sm transition-all" data-id="sandalwood-noir">
+              <span class="text-xs font-bold block mb-1">Sandalwood Noir</span>
+              <span class="text-[9px] uppercase text-charcoal/50">Woody</span>
+            </button>
+            <button class="gift-scent-btn p-4 border border-beige hover:border-gold bg-white text-center rounded-sm transition-all" data-id="french-lavender">
+              <span class="text-xs font-bold block mb-1">French Lavender</span>
+              <span class="text-[9px] uppercase text-charcoal/50">Floral</span>
+            </button>
+            <button class="gift-scent-btn p-4 border border-beige hover:border-gold bg-white text-center rounded-sm transition-all" data-id="vanilla-orchid">
+              <span class="text-xs font-bold block mb-1">Vanilla Orchid</span>
+              <span class="text-[9px] uppercase text-charcoal/50">Sweet</span>
+            </button>
+            <button class="gift-scent-btn p-4 border border-beige hover:border-gold bg-white text-center rounded-sm transition-all" data-id="jasmine-velvet">
+              <span class="text-xs font-bold block mb-1">Jasmine Velvet</span>
+              <span class="text-[9px] uppercase text-charcoal/50">Floral</span>
+            </button>
+            <button class="gift-scent-btn p-4 border border-beige hover:border-gold bg-white text-center rounded-sm transition-all" data-id="ocean-breeze">
+              <span class="text-xs font-bold block mb-1">Ocean Breeze</span>
+              <span class="text-[9px] uppercase text-charcoal/50">Fresh</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Calligraphy Note -->
+        <div>
+          <span class="text-[10px] bg-charcoal text-ivory tracking-[0.2em] uppercase px-3 py-1 font-semibold inline-block mb-4">Step 3</span>
+          <h2 class="text-2xl font-serif text-charcoal mb-4">Personal Calligraphy Card</h2>
+          <div class="space-y-4">
+            <textarea id="gift-card-text" max="150" placeholder="Type your personal message here. Hand-written with black ink on letterpress cotton cardstock..." class="w-full h-32 p-4 bg-white border border-beige focus:outline-none focus:border-gold text-xs font-light leading-relaxed placeholder:text-charcoal/30 rounded-sm"></textarea>
+            <div class="flex justify-between items-center text-[10px] text-charcoal/45 uppercase tracking-wider">
+              <span>Limit: 150 characters</span>
+              <span id="char-counter">0 / 150</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview card column -->
+      <div class="lg:col-span-5 sticky top-28 bg-white border border-beige/40 p-8 rounded-sm shadow-md">
+        <h3 class="text-xs uppercase tracking-widest font-semibold text-charcoal/80 mb-6 pb-2 border-b border-beige">Your Custom Curation</h3>
+        
+        <div class="flex justify-between items-start mb-6">
+          <div>
+            <h4 class="text-base font-serif font-bold text-charcoal" id="preview-box-title">The Duo Gift Chest</h4>
+            <span class="text-[10px] tracking-wider uppercase text-gold font-medium mt-1 block" id="preview-scents-list">Scents: (None Selected)</span>
+          </div>
+          <span class="text-base font-semibold text-charcoal" id="preview-box-price">$130</span>
+        </div>
+
+        <div class="border-t border-beige/40 pt-6 space-y-4">
+          <div class="bg-beige/10 p-4 rounded-sm border border-beige/30">
+            <span class="text-[9px] uppercase tracking-wider text-charcoal/40 font-bold block mb-2">Greeting Card Preview</span>
+            <p id="preview-card-body" class="text-xs font-serif italic text-charcoal/70 leading-relaxed min-h-[60px] whitespace-pre-wrap">No message written yet.</p>
+          </div>
+
+          <button id="add-gift-to-bag" class="w-full py-4 bg-charcoal text-ivory text-xs tracking-widest uppercase font-semibold hover:bg-gold hover:text-charcoal transition-colors duration-300 rounded-sm">Add custom box to Bag</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- 6. SUSTAINABILITY VIEW -->
+  <main id="sustainability-view" class="page-view max-w-7xl mx-auto px-6 md:px-12 py-16">
+    <div class="text-center mb-16">
+      <span class="text-gold uppercase tracking-[0.25em] text-xs font-semibold mb-3 block">Earth-first Luxury</span>
+      <h1 class="text-4xl md:text-6xl font-serif text-charcoal font-light">Our Sustainability Blueprint</h1>
+      <p class="text-xs text-charcoal/40 font-light mt-4">Transparent material tracking and low impact loops.</p>
+    </div>
+
+    <!-- Long form text layout -->
+    <div class="max-w-3xl mx-auto space-y-12 text-sm font-light text-charcoal/80 leading-relaxed">
+      <h2 class="text-2xl font-serif text-gold font-semibold text-center border-b border-beige/50 pb-4">Ethical, Pure, Biodegradable</h2>
+      <p>
+        At Lumino, we refuse to compromise health for aesthetics. We believe a luxurious experience should never result in chemical loads inside your home or plastic wadding in landfill yards. 
+      </p>
+      <p>
+        Standard candle formulations utilize mineral paraffins (petroleum sludges) which release carcinogenic hydrocarbons when heated. Lumino’s wax is solely pressed from premium kosher-certified US-grown soy crops. Soy wax burns up to 50% slower than petroleum paraffin and naturally washes away with standard hot water and soap.
+      </p>
+      <p>
+        Our double organic cotton wicks are specifically braided without heavy chemical zinc cores. The wicks are treated solely with natural vegetable oils to support consistent draw and clean soot-free combustion.
+      </p>
+    </div>
+  </main>
+
+
+  <!-- 7. BLOG VIEW -->
+  <main id="blog-view" class="page-view max-w-7xl mx-auto px-6 md:px-12 py-16">
+    <div class="text-center mb-16">
+      <span class="text-gold uppercase tracking-[0.25em] text-xs font-semibold mb-3 block">Atelier Journal</span>
+      <h1 class="text-4xl md:text-6xl font-serif text-charcoal font-light">Artisanal Observations</h1>
+      <p class="text-xs text-charcoal/40 font-light mt-4">Articles detailing olfactory culture, home spaces, and domestic sanctuary.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Article 1 -->
+      <article class="bg-white border border-beige/40 overflow-hidden rounded-sm group">
+        <div class="h-60 overflow-hidden bg-beige/20">
+          <img src="assets/lifestyle_living_room.png" alt="Aesthetic Ambiance Journal" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="p-6">
+          <span class="text-[9px] uppercase tracking-widest text-gold font-bold block mb-2">Atmosphere / June 2026</span>
+          <h2 class="text-xl font-serif text-charcoal group-hover:text-gold transition-colors duration-300 font-semibold">Visual Rest: Creating space for mental decompression</h2>
+          <p class="text-xs font-light text-charcoal/60 mt-3 leading-relaxed">
+            How curated domestic lighting, minimal clutter, and warm scents work together to trigger the parasympathetic nervous system...
+          </p>
+        </div>
+      </article>
+
+      <!-- Article 2 -->
+      <article class="bg-white border border-beige/40 overflow-hidden rounded-sm group">
+        <div class="h-60 overflow-hidden bg-beige/20">
+          <img src="assets/hero_candle.png" alt="Olfactory notes journal" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="p-6">
+          <span class="text-[9px] uppercase tracking-widest text-gold font-bold block mb-2">Olfactory / May 2026</span>
+          <h2 class="text-xl font-serif text-charcoal group-hover:text-gold transition-colors duration-300 font-semibold">The Architecture of Fragrance Notes</h2>
+          <p class="text-xs font-light text-charcoal/60 mt-3 leading-relaxed">
+            An exploration of top, middle, and bottom scent notes: how essential oils interact over hours of burning to change spatial moods...
+          </p>
+        </div>
+      </article>
+
+      <!-- Article 3 -->
+      <article class="bg-white border border-beige/40 overflow-hidden rounded-sm group">
+        <div class="h-60 overflow-hidden bg-beige/20">
+          <!-- Zoom in layout 2 -->
+          <img src="assets/lifestyle_living_room.png" alt="Glass recycle journal" class="w-full h-full object-cover scale-110 transform group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="p-6">
+          <span class="text-[9px] uppercase tracking-widest text-gold font-bold block mb-2">Upcycling / April 2026</span>
+          <h2 class="text-xl font-serif text-charcoal group-hover:text-gold transition-colors duration-300 font-semibold">Circular Design: Repurposing glass containers</h2>
+          <p class="text-xs font-light text-charcoal/60 mt-3 leading-relaxed">
+            Step-by-step guidance on cleanly removing left-over soy waxes and polishing your Lumino glass jars into modern premium highballs...
+          </p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+
+  <!-- 8. CONTACT VIEW -->
+  <main id="contact-view" class="page-view max-w-7xl mx-auto px-6 md:px-12 py-16">
+    <div class="text-center mb-16">
+      <span class="text-gold uppercase tracking-[0.25em] text-xs font-semibold mb-3 block">Concierge Assistance</span>
+      <h1 class="text-4xl md:text-6xl font-serif text-charcoal font-light">Connect with the Atelier</h1>
+      <p class="text-xs text-charcoal/40 font-light mt-4">Inquiries regarding bulk custom orders, bespoke wedding curations, or scent consultations.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-5xl mx-auto">
+      <!-- Info Column -->
+      <div class="space-y-8 font-light text-charcoal/80">
+        <h2 class="text-2xl font-serif text-gold font-light">Concierge Channels</h2>
+        <p class="text-sm leading-relaxed">
+          Our team is available to assist you with scent consultations, custom box arrangements, corporate gift programs, and private concierge delivery options.
+        </p>
+        <div class="space-y-4 text-xs">
+          <div>
+            <span class="font-semibold text-charcoal uppercase tracking-wider block">Email Inquiries:</span>
+            <span>concierge@luminodetails.com</span>
+          </div>
+          <div>
+            <span class="font-semibold text-charcoal uppercase tracking-wider block">Bespoke Consultations:</span>
+            <span>Mon–Fri, 9:00 AM – 5:00 PM GMT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <form id="contact-form" class="space-y-6 bg-white border border-beige/40 p-8 rounded-sm shadow-md">
+        <div>
+          <label class="text-[10px] uppercase tracking-widest text-charcoal/60 font-semibold block mb-2">Your Full Name</label>
+          <input type="text" required class="w-full p-3 border border-beige bg-transparent text-xs focus:outline-none focus:border-gold rounded-sm">
+        </div>
+        <div>
+          <label class="text-[10px] uppercase tracking-widest text-charcoal/60 font-semibold block mb-2">Your Email Address</label>
+          <input type="email" required class="w-full p-3 border border-beige bg-transparent text-xs focus:outline-none focus:border-gold rounded-sm">
+        </div>
+        <div>
+          <label class="text-[10px] uppercase tracking-widest text-charcoal/60 font-semibold block mb-2">Subject of Inquiry</label>
+          <select class="w-full p-3 border border-beige bg-transparent text-xs focus:outline-none focus:border-gold rounded-sm">
+            <option>General Concierge Inquiry</option>
+            <option>Custom Wedding Gifting</option>
+            <option>Corporate Bulk Orders</option>
+            <option>Press / Editorial Request</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-[10px] uppercase tracking-widest text-charcoal/60 font-semibold block mb-2">Details</label>
+          <textarea required class="w-full h-32 p-3 border border-beige bg-transparent text-xs focus:outline-none focus:border-gold rounded-sm leading-relaxed"></textarea>
+        </div>
+        <button type="submit" class="w-full py-4 bg-charcoal text-ivory text-xs tracking-widest uppercase font-semibold hover:bg-gold hover:text-charcoal transition-colors duration-300 rounded-sm">Submit Inquiry</button>
+      </form>
+    </div>
+  </main>
+
+
+  <!-- ==================== DRAWER OVERLAYS ==================== -->
+
+  <!-- Slide-out Shopping Bag Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 bg-charcoal/40 z-50 opacity-0 pointer-events-none transition-all duration-300 backdrop-blur-sm">
+    <div class="w-full max-w-md h-full bg-white ml-auto p-8 flex flex-col justify-between shadow-2xl transition-transform duration-500 translate-x-full" id="cart-drawer-inner">
+      <div>
+        <div class="flex justify-between items-center pb-6 border-b border-beige">
+          <h2 class="text-xl font-serif text-charcoal font-semibold">Your Atelier Bag</h2>
+          <button id="cart-close-btn" class="text-charcoal hover:text-gold transition-colors" aria-label="Close Bag">
+            <svg class="w-6 h-6 stroke-[1.25]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        
+        <!-- Cart Items List Container -->
+        <div class="py-6 overflow-y-auto max-h-[calc(100vh-280px)] space-y-6" id="cart-items-container">
+          <!-- Dynamic Items inserted here -->
+          <p class="text-xs font-light text-charcoal/50 text-center py-12" id="cart-empty-msg">Your bag is currently empty.</p>
+        </div>
+      </div>
+
+      <!-- Checkout Details Summary -->
+      <div class="border-t border-beige pt-6">
+        <div class="flex justify-between items-center mb-4 text-xs font-semibold uppercase tracking-wider">
+          <span>Atelier Subtotal:</span>
+          <span id="cart-total-price">$0.00</span>
+        </div>
+        <p class="text-[9px] text-charcoal/45 uppercase tracking-widest mb-6">
+          *Eco-friendly courier shipping and gift-wrapping calculated at checkout.
+        </p>
+        <button id="checkout-btn" class="w-full py-4 bg-charcoal text-ivory text-xs tracking-widest uppercase font-semibold hover:bg-gold hover:text-charcoal transition-all duration-300 rounded-sm">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-charcoal text-ivory border-t border-white/5 pt-24 pb-12">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+      
+      <!-- Brand column -->
+      <div class="space-y-6">
+        <span class="text-2xl font-serif tracking-[0.2em] uppercase text-white">L U M I N O</span>
+        <p class="text-xs font-light text-ivory/50 leading-relaxed max-w-xs">
+          Handcrafted slow-burning soy wax atmosphere curators. Re-usable crystalline glassware, Grasse essential blend formulas.
+        </p>
+      </div>
+
+      <!-- Shop Column -->
+      <div class="space-y-4">
+        <h4 class="text-xs uppercase tracking-widest font-semibold text-gold">The Atelier Shop</h4>
+        <ul class="space-y-2 text-xs font-light text-ivory/60">
+          <li><a href="#shop" data-view="shop" class="nav-link hover:text-gold transition-colors">Shop All Candles</a></li>
+          <li><a href="#shop" data-view="shop" class="nav-link hover:text-gold transition-colors">Woody Scents</a></li>
+          <li><a href="#shop" data-view="shop" class="nav-link hover:text-gold transition-colors">Floral Collections</a></li>
+          <li><a href="#gift" data-view="gift" class="nav-link hover:text-gold transition-colors">Gift Box Builder</a></li>
+        </ul>
+      </div>
+
+      <!-- Support Column -->
+      <div class="space-y-4">
+        <h4 class="text-xs uppercase tracking-widest font-semibold text-gold">Atelier Care</h4>
+        <ul class="space-y-2 text-xs font-light text-ivory/60">
+          <li><a href="#about" data-view="about" class="nav-link hover:text-gold transition-colors">Our Story & Craft</a></li>
+          <li><a href="#sustainability" data-view="sustainability" class="nav-link hover:text-gold transition-colors">Sustainability Manifesto</a></li>
+          <li><a href="#blog" data-view="blog" class="nav-link hover:text-gold transition-colors">Journal Observations</a></li>
+          <li><a href="#contact" data-view="contact" class="nav-link hover:text-gold transition-colors">Concierge Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact details -->
+      <div class="space-y-4">
+        <h4 class="text-xs uppercase tracking-widest font-semibold text-gold">Concierge Desk</h4>
+        <p class="text-xs font-light text-ivory/60 leading-relaxed">
+          Inquiries: concierge@luminodetails.com<br>
+          Atelier Hours: Mon–Fri, 9:00 AM – 5:00 PM GMT
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Bottom copyrights -->
+    <div class="max-w-7xl mx-auto px-6 md:px-12 border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] tracking-wider text-ivory/40 uppercase space-y-4 md:space-y-0">
+      <span>© 2026 Lumino. All rights reserved. Crafted for slow sanctuaries.</span>
+      <div class="flex space-x-6">
+        <a href="#home" class="hover:text-gold transition-colors">Privacy Policy</a>
+        <a href="#home" class="hover:text-gold transition-colors">Terms of Atelier Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JS file -->
+  <script src="app.js"></script>
+
+</body>
+</html>

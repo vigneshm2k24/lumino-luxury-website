@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@200;300;400;500;600;700&display=swap');
+
+:root {
+  --color-charcoal: #111111;
+  --color-ivory: #F8F5F0;
+  --color-gold: #C8A97E;
+  --color-beige: #E8DED1;
+  --color-white: #FFFFFF;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-serif {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-beige);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(248, 245, 240, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-dark {
+  background: rgba(17, 17, 17, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Custom Aura Cursor Glow */
+.aura-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(200, 169, 126, 0.15) 0%, rgba(200, 169, 126, 0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+  mix-blend-mode: multiply;
+}
+
+body.dark-mode .aura-glow {
+  background: radial-gradient(circle, rgba(200, 169, 126, 0.25) 0%, rgba(200, 169, 126, 0) 70%);
+  mix-blend-mode: screen;
+}
+
+/* Hide cursor on desktop if using custom pointer (optional, but keep it clean) */
+@media (min-width: 1024px) {
+  .custom-pointer-active {
+    cursor: default;
+  }
+}
+
+/* Premium Animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: scale(1.08);
+  }
+
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+}
+
+.candle-glow-effect {
+  background: radial-gradient(circle, rgba(200, 169, 126, 0.4) 0%, rgba(200, 169, 126, 0.1) 50%, rgba(200, 169, 126, 0) 70%);
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Custom Scroll reveal helpers */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Swiper / Slider overrides */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Typography styles */
+.luxury-title-lg {
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 1.05;
+}
+
+.luxury-title-md {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.15;
+}
+
+.letter-spacing-widest {
+  letter-spacing: 0.2em;
+}
+
+.letter-spacing-wide {
+  letter-spacing: 0.1em;
+}
+
+/* Scent Explorer Filters */
+.scent-tab {
+  position: relative;
+  transition: color 0.3s;
+}
+
+.scent-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-gold);
+  transform: scale-x(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.scent-tab.active {
+  color: var(--color-gold);
+}
+
+.scent-tab.active::after,
+.scent-tab:hover::after {
+  transform: scale-x(1);
+  transform-origin: left;
+}
+
+/* 360 viewer spinner styling */
+.viewer-360-container {
+  cursor: grab;
+}
+
+.viewer-360-container:active {
+  cursor: grabbing;
+}
+
+/* Interactive Gift Builder */
+.gift-item-selected {
+  border-color: var(--color-gold) !important;
+  box-shadow: 0 0 15px rgba(200, 169, 126, 0.15);
+}
+
+/* Page transitions */
+.page-view {
+  display: none;
+  opacity: 0;
+}
+
+.page-view.active-view {
+  display: block;
+  opacity: 1;
+}
+
+/* Leaflet/Badge */
+.pill-badge {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+  text-transform: uppercase;
+  border: 1px solid var(--color-beige);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  color: var(--color-charcoal);
+  background: transparent;
+}
